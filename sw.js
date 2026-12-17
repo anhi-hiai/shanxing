@@ -1,5 +1,5 @@
-const V='shanxing-v9';
-const FILES=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./apple-touch-icon.png','./maps/G03.jpg','./maps/G19.jpg','./maps/G20.jpg'];
+const V='shanxing-v10';
+const FILES=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./apple-touch-icon.png','./maps/G03.jpg','./maps/G19.jpg','./maps/G20.jpg','./maps/G04.jpg','./maps/G05.jpg','./maps/G06.jpg','./maps/G07.jpg','./maps/G08.jpg','./maps/G09.jpg'];
 const FONT=/^https:\/\/fonts\.(googleapis|gstatic)\.com\//;
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
