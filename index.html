@@ -41,6 +41,16 @@ body:has(#live:not(.hide)) .offx{margin-bottom:150px}
 .hpaste .ob button{height:44px;padding:0 22px;border-radius:999px;border:0;background:#FF7A1A;color:#fff;font:500 15px var(--f)}
 .hpaste textarea{width:100%;min-height:96px;margin:14px 0 10px;border:1px solid var(--line);border-radius:14px;padding:12px;font:13px/1.4 ui-monospace,monospace;background:var(--bg);color:var(--ink)}
 .hpaste .omsg{margin:10px 0 0;color:var(--ink)}.hpaste .omsg:empty{display:none}
+
+body:has(#trip.hide) #live{display:none!important}
+html.offmode body:has(#trip.hide),html.offmode body:has(#trip.hide) header{background:#EEF4DC!important}
+html.offmode #home .trip{background:#fff!important;border-color:#dfe8c4!important}
+html.offmode #home .hpaste{background:#fff}
+html.offmode #home .yr{color:#5d7a12!important}
+.offbadge{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:999px;background:#C8F21A;color:#1b1d1c;font:600 12px var(--f);margin-left:auto}
+.offbadge i{width:7px;height:7px;border-radius:50%;background:#1b1d1c}
+html.offmode .offx h2{color:#5d7a12}
+html.offmode .offx .ob .op{background:#1b1d1c}
 </style>
 </head>
 <body>
@@ -137,9 +147,9 @@ header a{color:#fff}
   <div class="lban hide" id="lban"><span>今天出發？</span><button type="button" id="lgo">開始這趟</button></div>
   <div class="days" id="days"></div>
   <section class="offx" id="offx">
-    <h2>離線版</h2>
-    <p>沒訊號時用。複製後到主畫面的「山行」App 按「貼上行程」。下山後在那邊按「複製紀錄」，再貼回這裡。</p>
-    <div class="ob"><button type="button" id="ocopy" class="op">複製離線版</button><button type="button" id="oin">貼上紀錄</button></div>
+    <h2>帶上山</h2>
+    <p>上山前按左邊，再到主畫面的「山行・離線」按「貼上行程」。下山後把離線 App 複製的紀錄貼回這裡。</p>
+    <div class="ob"><button type="button" id="ocopy" class="op">複製給離線 App</button><button type="button" id="oin">貼上山上紀錄</button></div>
     <div id="obox" class="hide"><textarea id="otxt" placeholder="山行紀錄：…" aria-label="貼上離線紀錄"></textarea><div class="ob"><button type="button" id="odo" class="op">合併紀錄</button><button type="button" id="ono">取消</button></div></div>
     <a id="olink" href="#" target="_blank" rel="noopener" hidden>打開離線 App ↗</a>
     <p id="omsg" class="omsg"></p>
@@ -1283,7 +1293,7 @@ async function ocodeTrip(t){return '山行：'+await opack({full:1,t:offTrip(t)}
 async function ocodeRec(t){return '山行紀錄：'+await opack({id:t.id,act:t.act||{}})}
 $('#ocopy').onclick=async()=>{const t=trips[cur];if(!t)return;const code=OFF?await ocodeRec(t):await ocodeTrip(t);window.__oc=code;
   if(OFF&&navigator.share){try{await navigator.share({text:(t.name||'')+'抵達紀錄\n'+code});omsg('已分享。');return}catch(e){if(e.name==='AbortError')return}}
-  if(await ocopyText(code))omsg(OFF?'已複製。回到主 App 的行程頁，按「貼上紀錄」。':'已複製。打開主畫面的「山行」，按「貼上行程」。');
+  if(await ocopyText(code))omsg(OFF?'已複製。回到主 App 行程頁最下面，按「貼上山上紀錄」。':'已複製。打開主畫面的「山行・離線」，按「貼上行程」。');
   else{$('#obox').classList.remove('hide');$('#otxt').value=code;$('#otxt').select();omsg('自動複製失敗，請長按上面的框全選複製。')}};
 async function oimport(txt){
   let m=txt.match(/山行紀錄[:：]\s*([A-Za-z0-9_\-]+)/);
@@ -1302,11 +1312,12 @@ $('#odo').onclick=async()=>{const t=trips[cur];const v=$('#otxt').value;
   catch(e){omsg('看不懂這段內容，請重新複製。')}};
 if(OFFURL&&!OFF){$('#olink').href=OFFURL;$('#olink').hidden=false}
 if(OFF){document.documentElement.classList.add('offmode');
-  $('#offx h2').textContent='離線紀錄';$('#offx p').textContent='紀錄只存在這支手機。下山後按「複製紀錄」，回主 App 貼上；同伴傳來的紀錄也可以貼在這裡合併。';
-  $('#ocopy').textContent='複製紀錄';$('#oin').textContent='貼上紀錄';
-  const h=document.createElement('section');h.className='hpaste';h.innerHTML=`<p>在主 App 的行程頁按「複製離線版」，再回來這裡。</p><div class="ob"><button type="button" id="hpb" class="op">貼上行程</button></div><div id="hpbox" class="hide"><textarea id="hptxt" placeholder="山行：…" aria-label="貼上行程"></textarea><div class="ob"><button type="button" id="hpdo" class="op">匯入</button></div></div><p id="hpmsg" class="omsg"></p>`;
+  $('#offx h2').textContent='下山後';$('#offx p').textContent='紀錄只存在這支手機。按左邊複製，回主 App 的「貼上山上紀錄」。同伴傳來的紀錄按右邊合併。';
+  $('#ocopy').textContent='複製給主 App';$('#oin').textContent='貼上同伴紀錄';$('#otxt').placeholder='貼上同伴傳來的「山行紀錄：…」';
+  const h=document.createElement('section');h.className='hpaste';h.innerHTML=`<p>在主 App 行程頁最下面按「複製給離線 App」，再回來這裡。</p><div class="ob"><button type="button" id="hpb" class="op">貼上行程</button></div><div id="hpbox" class="hide"><textarea id="hptxt" placeholder="山行：…" aria-label="貼上行程"></textarea><div class="ob"><button type="button" id="hpdo" class="op">匯入</button></div></div><p id="hpmsg" class="omsg"></p>`;
   $('#list').before(h);
-  const hdo=async v=>{try{const m=await oimport(v);$('#hpmsg').textContent=m||'看不懂這段內容，請重新複製。'}catch(e){$('#hpmsg').textContent='看不懂這段內容，請重新複製。'}};
+  {const hb=document.querySelector('header .wrap');if(hb){const g=document.createElement('span');g.className='offbadge';g.innerHTML='<i></i>離線版';hb.appendChild(g)}}
+  const hdo=async v=>{try{const m=await oimport(v);$('#hpmsg').textContent=m||'看不懂這段內容，請重新複製。';if(m){$('#hpbox').classList.add('hide');$('#hptxt').value=''}}catch(e){$('#hpmsg').textContent='看不懂這段內容，請重新複製。'}};
   $('#hpb').onclick=async()=>{try{const v=await navigator.clipboard.readText();if(v){await hdo(v);return}}catch(e){}$('#hpbox').classList.remove('hide');$('#hptxt').focus();$('#hpmsg').textContent='長按框框貼上，再按匯入。'};
   $('#hpdo').onclick=()=>hdo($('#hptxt').value);
   for(const [r,h2] of [['manifest','manifest.webmanifest'],['apple-touch-icon','apple-touch-icon.png']]){const l=document.createElement('link');l.rel=r;l.href=h2;document.head.appendChild(l)}

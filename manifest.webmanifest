@@ -1,6 +1,6 @@
 {
-  "name": "山行離線",
-  "short_name": "山行",
+  "name": "山行・離線",
+  "short_name": "山行離線",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
