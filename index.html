@@ -133,6 +133,11 @@ body:has(#bai:not(.hide)) #back{order:-1;margin-left:0!important;margin-right:6p
 .nxh{cursor:pointer;user-select:none}
 .nxa{margin-left:auto;font:500 13px var(--f);color:#FF7A1A;white-space:nowrap}
 .nx.fold>.nxc:nth-child(n+4){display:none}
+
+.srv{align-items:flex-start!important;flex-direction:column;gap:10px}
+.vch{display:flex;flex-wrap:wrap;gap:8px}
+.vch button{height:38px!important;min-height:0!important;padding:0 16px!important;border-radius:999px!important;border:1px solid var(--line)!important;background:var(--bg)!important;color:var(--ink)!important;font:500 15px var(--f)!important}
+.vch button.on{background:#FF7A1A!important;border-color:#FF7A1A!important;color:#fff!important}
 </style>
 </head>
 <body>
@@ -223,6 +228,7 @@ header a{color:#fff}
   <p class="note n" id="tconf"></p>
   <div class="set hide" id="setp">
     <div class="sg">
+      <div class="sr srv" id="srv"><span>走法</span><div class="vch" id="vch"></div></div>
       <label class="sr"><span>出發日期</span><input id="sd" type="date"></label>
       <div class="sr"><span>上河速度倍率</span><div class="stp"><button type="button" data-sm="-0.05" aria-label="倍率減少">−</button><input id="sm" type="number" step="0.05" min="0.5" max="2" inputmode="decimal"><button type="button" data-sm="0.05" aria-label="倍率增加">＋</button></div></div>
       <label class="sr"><span>天數</span><select id="sn"></select></label>
@@ -951,6 +957,25 @@ const dur=m=>{m=Math.round(m);return Math.floor(m/60)+':'+String(m%60).padStart(
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const addDay=(s,k)=>{if(!s)return'';const[y,m,d]=s.split('-').map(Number);const x=new Date(y,m-1,d+k);return (x.getMonth()+1)+'/'+x.getDate()};
 const wk=(s,k)=>{if(!s)return'';const[y,m,d]=s.split('-').map(Number);return '日一二三四五六'[new Date(y,m-1,d+k).getDay()]};
+
+/* ── 新路線（時間來源：健行筆記、揪山等公開步程，非上河，拿到上河圖再換） ── */
+R.push(
+{id:'xue-e',area:'雪山',v:'東峰',img:'',map:'',ends:[],starts:['05:00'],src:'時間取自揪山與健行筆記的公開步程（非上河），拿到上河地圖再校正',
+ stops:[{n:'雪山登山口',e:2135},{n:'七卡山莊',e:2512,m:70,c:1},{n:'哭坡觀景台',e:3013,m:120},{n:'雪山東峰',e:3201,m:80,s:1},{n:'哭坡觀景台',e:3013,m:40},{n:'七卡山莊',e:2512,m:60,c:1},{n:'雪山登山口',e:2135,m:55}]},
+{id:'xue-ze',area:'雪山',v:'主東',img:'',map:'',ends:[4],starts:['07:00','03:00'],src:'時間取自揪山與健行筆記的公開步程（非上河），拿到上河地圖再校正',
+ stops:[{n:'雪山登山口',e:2135},{n:'七卡山莊',e:2512,m:70,c:1},{n:'哭坡觀景台',e:3013,m:120},{n:'雪山東峰',e:3201,m:80,s:1},{n:'三六九山莊',e:3164,m:55,c:1},{n:'雪山圈谷',e:3588,m:140},{n:'雪山主峰',e:3886,m:60,s:1},
+ {n:'雪山圈谷',e:3588,m:40},{n:'三六九山莊',e:3164,m:100,c:1},{n:'雪山東峰叉路',e:3150,m:60},{n:'哭坡觀景台',e:3013,m:40},{n:'七卡山莊',e:2512,m:60,c:1},{n:'雪山登山口',e:2135,m:55}]},
+{id:'hh-main',area:'合歡山',v:'主峰',img:'',map:'',ends:[],starts:['08:00'],src:'時間取自合歡山步道公開資料（去 60 分、回 40 分，非上河）',
+ stops:[{n:'合歡主峰登山口',e:3190},{n:'合歡主峰',e:3417,m:60,s:1},{n:'合歡主峰登山口',e:3190,m:40}]},
+{id:'hh-nw',area:'合歡山',v:'北西峰',img:'',map:'',ends:[],starts:['04:30'],src:'去程取自健行筆記公開步程（非上河）；回程只有總時間 330 分，各段依去程比例分配',
+ stops:[{n:'北峰登山口',e:2950},{n:'反射板',e:3315,m:80},{n:'合歡北峰',e:3422,m:30,s:1},{n:'4.1K',e:3120,m:60},{n:'華岡岔路',e:3228,m:60},{n:'合歡西峰',e:3145,m:40,s:1},
+ {n:'華岡岔路',e:3228,m:49},{n:'4.1K',e:3120,m:73},{n:'合歡北峰',e:3422,m:73},{n:'反射板',e:3315,m:37},{n:'北峰登山口',e:2950,m:98}]},
+{id:'yangtou',area:'羊頭山',v:'單攻',img:'',map:'',ends:[],starts:['05:00'],src:'時間取自山友公開的單攻規劃（非上河）；小鞍部海拔為約略值',
+ stops:[{n:'慈恩登山口',e:2010},{n:'小鞍部',e:2550,m:120},{n:'畢羊叉路',e:3032,m:120},{n:'羊頭山',e:3035,m:60,s:1},{n:'畢羊叉路',e:3032,m:50},{n:'小鞍部',e:2550,m:90},{n:'慈恩登山口',e:2010,m:100}]}
+);
+{const AV={jundai:['郡大山','單攻'],beidawu:['北大武山','檜谷山莊'],xiluan:['西巒大山','雙龍原路'],'xiluan-rl':['西巒大山','雙龍進人倫出'],nanheng4:['南橫','四星・民宿＋3026 山屋'],nanheng3:['南橫','三星・住民宿']};
+ R.forEach(r=>{if(AV[r.id]){r.area=AV[r.id][0];r.v=AV[r.id][1]}r.name=r.area+'・'+r.v})}
+const AREAS=[...new Set(R.map(r=>r.area))];
 const route=t=>R.find(r=>r.id===t.route)||R[0];
 
 let uid=null,mine={},db=null,trips={},cur=null,pday=0,loaded=false,editing=false,pedit=false;
@@ -998,9 +1023,9 @@ function flush(){try{const p=JSON.parse(localStorage.getItem(LK)||'{}');Object.v
 let tm;const later=t=>{clearTimeout(tm);tm=setTimeout(()=>save(t),500)};
 
 /* ── 首頁 ── */
-$('#nr').innerHTML=R.map(r=>`<option value="${r.id}">${esc(r.name)}</option>`).join('');
+$('#nr').innerHTML=AREAS.map(a=>`<option value="${R.find(r=>r.area===a).id}">${esc(a)}</option>`).join('');
 $('#nd').value=today();
-const rn=()=>{const r=R.find(x=>x.id===$('#nr').value);$('#rnote').textContent=r.src};rn();$('#nr').onchange=rn;
+const rn=()=>{const r=R.find(x=>x.id===$('#nr').value),n=R.filter(x=>x.area===r.area).length;$('#rnote').textContent=n>1?`有 ${n} 種走法，建立後在規劃設定裡選`:'走法、天數和住宿，建立後在規劃設定裡調整'};rn();$('#nr').onchange=rn;
 function home(){
   try{gcard()}catch(e){}
   const L=Object.values(trips).sort((a,b)=>(b.date||'').localeCompare(a.date||''));
@@ -1028,11 +1053,12 @@ $('#newf').onsubmit=e=>{e.preventDefault();const r=R.find(x=>x.id===$('#nr').val
 /* ── 行程頁 ── */
 function open(){
   const t=trips[cur];if(!t)return;const r=route(t);
-  $('#htitle').textContent='';{const [n0,v0]=r.name.split('・'),m=n0.match(/^([^（(]+)[（(](.+)[）)]$/);$('#tname').textContent=m?m[1].trim():n0;$('#tvar').textContent=[m?m[2]:'',v0||''].filter(Boolean).join('・');}topo(r);setTab(tab);hint();
+  $('#htitle').textContent='';{const [n0,...vr]=r.name.split('・'),v0=vr.join('・'),m=n0.match(/^([^（(]+)[（(](.+)[）)]$/);$('#tname').textContent=m?m[1].trim():n0;$('#tvar').textContent=[m?m[2]:'',v0||''].filter(Boolean).join('・');}topo(r);setTab(tab);hint();
   $('#sd').value=t.date||'';$('#spriv').checked=!!t._p;$('#sprivrow').classList.toggle('hide',!uid);$('#sm').value=(+t.mult||1).toFixed(2);
   const camps=r.stops.map((p,i)=>i).filter(i=>i>0&&i<r.stops.length-1);
   $('#sn').innerHTML=[1,2,3,4,5].filter(n=>n-1<=camps.length).map(n=>`<option value="${n}">${n} 天</option>`).join('');
   $('#sn').value=bounds(t).length-1;
+  {const vs=R.filter(x=>x.area===r.area);$('#srv').classList.toggle('hide',vs.length<2);$('#vch').innerHTML=vs.map(x=>`<button type="button" class="${x.id===r.id?'on':''}" data-var="${x.id}">${esc(x.v)}</button>`).join('')}
   $('#rvt').value=t.review||'';
   editing=false;ui();sets();calc();
 }
@@ -1060,7 +1086,7 @@ function calc(){
       const SL=!editing&&k===D.rows.length-1&&d<P.length-1,WK=!editing&&k===0&&d>0;
       return `<div class="st ${w.car?'car':''} ${SL?'sleep':''} ${WK?'wake':''} ${LV?'lv':''} ${a!=null&&LV?'done':''} ${nx?'cur':''}" ${LV?`data-n="${ky}"`:''}><span class="t">${hm(k?w.arr:w.dep)}</span><span><span class="pill ${cls}">${esc(p.n)}</span></span>${LV?(a!=null?`<span class="act n">${hm(a)}</span>`:'<span></span>'):editing&&k&&k<D.rows.length-1?`<label class="note">停<input type="number" min="0" step="5" data-stay="${w.i}" value="${w.stay}" aria-label="${esc(p.n)} 停留分鐘"></label>`:'<span></span>'}
       ${LV&&ledit===ky?`<span class="aed">${lpick?`<input type="time" data-act="${ky}" value="${a!=null?hm(a).slice(0,5):hm(nowM()).slice(0,5)}" aria-label="${esc(p.n)} 實際抵達時間"><button type="button" data-aset="${ky}">完成</button>`:`<button type="button" data-amod="${ky}">修改</button>${a!=null?`<button type="button" data-aclr="${ky}">清除</button>`:''}`}</span>`:''}
-      ${k?`<span class="leg n">${w.car?'🚗 車程 '+w.leg+' 分':'上河 '+p.m+' 分 → '+w.leg+(w.rs?' ＋休 '+w.rs:'')+' 分'}・↑${Math.round(w.u)} ↓${Math.round(w.d)} m</span>`:''}</div>`}).join('')}</article>`}).join('');
+      ${k?`<span class="leg n">${w.car?'🚗 車程 '+w.leg+' 分':(r.img?'上河 ':'步程 ')+p.m+' 分 → '+w.leg+(w.rs?' ＋休 '+w.rs:'')+' 分'}・↑${Math.round(w.u)} ↓${Math.round(w.d)} m</span>`:''}</div>`}).join('')}</article>`}).join('');
   prof($('#prof'),t,null);review();liveUI(t,P);
   $('#gnote').textContent=t.gpx?`已載入 ${t.gpx.name||'軌跡'}（${t.gpx.pts.at(-1)[0].toFixed(1)} km）`:'沒有 GPX 時，爬升依節點海拔估算，實際會比圖上多。';
   $('#gclr').classList.toggle('hide',!t.gpx);$('#gfl').textContent=t.gpx?'換一個 GPX':'上傳 GPX 軌跡';
@@ -1099,6 +1125,10 @@ function review(){
   $('#rvb').innerHTML=rows.join('');
 }
 
+
+$('#vch').addEventListener('click',e=>{const b=e.target.closest('[data-var]');if(!b)return;const t=trips[cur];if(!t||t.route===b.dataset.var)return;
+  const n=R.find(x=>x.id===b.dataset.var);t.route=n.id;t.ends=[...n.ends];t.starts=[...n.starts.slice(0,n.ends.length+1)];t.stays={};t.dls=[];t.act={};delete t.gpx;
+  if(!editing)save(t);const ed=editing;open();if(ed){editing=true;ui()}});
 /* 設定事件 */
 $('#trip').addEventListener('change',e=>{
   const t=trips[cur];if(!t)return;const el=e.target,r=route(t);
@@ -1125,7 +1155,7 @@ function ui(){$('#setp').classList.toggle('hide',!editing);$('#tconf').classList
 let tab='plan';const TABS={plan:['#s-plan','#tconf','#setp','#srcnote','#days','#offx'],prof:['#s-prof'],map:['#s-map'],rev:['#s-rev']};
 function setTab(k,scroll){tab=k;for(const [n,sel] of Object.entries(TABS))sel.forEach(q=>$(q)?.classList.toggle('tabhide',n!==k));
   document.querySelectorAll('[data-tab]').forEach(b=>{const on=b.dataset.tab===k;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});requestAnimationFrame(segMove);
-  if(k==='map'&&cur&&trips[cur]){const r=route(trips[cur]);$('#mimg2').src=r.img;$('#mcap2').textContent=r.map+(r.id.startsWith('xiluan')?'（只有人倫林道那側，雙龍段上河沒有）':'')+'・點圖可全螢幕放大';}
+  if(k==='map'&&cur&&trips[cur]){const r=route(trips[cur]);$('#mapb').classList.toggle('hide',!r.img);if(!r.img){$('#mcap2').textContent='還沒有這條路線的上河地圖。傳地圖截圖給 Claude，就能放上來，步程時間也會一起換成上河的。'}else{$('#mimg2').src=r.img;$('#mcap2').textContent=r.map+(r.id.startsWith('xiluan')?'（只有人倫林道那側，雙龍段上河沒有）':'')+'・點圖可全螢幕放大';}}
   if(scroll){const j=$('.jump');const y=j.getBoundingClientRect().top;if(y<=1)window.scrollTo({top:window.scrollY+y-0+(-0),behavior:'instant'})}}
 $('#trip').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(b)setTab(b.dataset.tab,true)});
 const ORDER=['plan','prof','map','rev'];let sw=null;
