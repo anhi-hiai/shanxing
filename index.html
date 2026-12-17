@@ -129,6 +129,10 @@ body:has(#bai:not(.hide)) #back{order:-1;margin-left:0!important;margin-right:6p
 .fpd{grid-column:1/4;font-size:12px;color:var(--ink)}
 .nxc .tg.gA{background:#C8F21A;color:#1b1d1c}.nxc .tg.gB{background:#1F3A7A;color:#fff}
 .abn{margin:10px 2px 0;font-size:12px!important;line-height:1.6}
+
+.nxh{cursor:pointer;user-select:none}
+.nxa{margin-left:auto;font:500 13px var(--f);color:#FF7A1A;white-space:nowrap}
+.nx.fold>.nxc:nth-child(n+4){display:none}
 </style>
 </head>
 <body>
@@ -1385,13 +1389,13 @@ function fit(r,A){const m=String(r.d).match(/(\d+)(?:\s*-\s*(\d+))?/),days=m?+(m
   const lv=over<=1?0:over<=1.25?1:2;return {days,pu,pd,pk,ur,dr,over,lv,txt:lv===0?'在能力內':`超出 ${Math.round((over-1)*100)}%`,cls:['in','near','far'][lv]}}
 function bai(){const A=abil(),D=bload(),n=bcount(),dates=Object.values(D).filter(x=>typeof x==='string').sort();
   const hi=BAI.p.filter(p=>D[p[0]]).sort((a,b)=>b[2]-a[2])[0];
-  const NX=bnext();
+  const NX=bnext();let NXO=false;try{NXO=localStorage.getItem('trail-nxo')==='1'}catch(e){}
   const groups={};BAI.p.forEach(p=>{(groups[p[3]]=groups[p[3]]||[]).push(p)});
   const G=Object.entries(groups).sort((a,b)=>b[1].filter(p=>D[p[0]]).length-a[1].filter(p=>D[p[0]]).length||a[1][0][0]-b[1][0][0]);
   $('#bai').innerHTML=`<section class="bh"><span class="gk">百岳</span><div class="bnum">${n}<small>/100</small></div><div class="lv">${blv(n)}</div><div class="gdots">${bdots()}</div>
     <div class="meta"><div><small>最高</small>${hi?esc(hi[1]):'—'}</div><div><small>最近一座</small>${dates.length?esc(dates.at(-1).slice(0,7).replace('-','.')):'—'}</div></div></section>
   <section class="bsec"><h2>單日能力<small>一天之內走過的最高紀錄</small></h2><div class="ab"><div class="abt"><small>單日最大爬升</small><b>${A.up1[4].toLocaleString()}<i>m</i></b><span>${esc(A.up1[0])}・${A.up1[1].slice(0,7).replace('-','.')}</span></div><div class="abt"><small>單日最大下降</small><b>${A.dn1[5].toLocaleString()}<i>m</i></b><span>${esc(A.dn1[0])}・${A.dn1[1].slice(0,7).replace('-','.')}</span></div><div class="abt"><small>單日最長</small><b>${A.hr1[7].toFixed(1)}<i>小時</i></b><span>${esc(A.hr1[0])}・${A.hr1[1].slice(0,7).replace('-','.')}</span></div><div class="abt"><small>單日最遠</small><b>${A.km1[3].toFixed(1)}<i>km</i></b><span>${esc(A.km1[0])}・${A.km1[1].slice(0,7).replace('-','.')}</span></div><div class="abt"><small>最多天數</small><b>${A.days[2]}<i>天</i></b><span>${esc(A.days[0])}・${A.days[1].slice(0,7).replace('-','.')}</span></div><div class="abt"><small>累積 ${A.n} 趟</small><b>${Math.round(A.km)}<i>km</i></b><span>↑${A.up.toLocaleString()} m</span></div></div><p class="note abn">爬升、下降、距離只算一日來回的紀錄。玉山、嘉明湖這種多天行程還沒有每天的分段數字，上傳 GPX 後就能補進來。</p></section>
-  <section class="bsec"><h2>下一關<small>先 A 級再 B 級，同級裡每天負荷輕的在前</small></h2><div class="nx">${NX.map(r=>`<button type="button" class="nxc" data-rt="${r.i}"><span class="pl">+${r.nw.length}</span><b>${esc(r.n)}</b><span class="tg g${r.g}">${r.g} 級</span><small><span class="st2">${'★'.repeat(r.st)||'☆'}</span>　${esc(r.d)}・${r.km} km・↑${r.up.toLocaleString()} ↓${r.dn.toLocaleString()}・${esc(r.ap)}</small><div class="fit ${r.f.cls}"><div class="fpd">分 ${r.f.days} 天，每天約 ↑${Math.round(r.f.pu).toLocaleString()} ↓${Math.round(r.f.pd).toLocaleString()}・${r.f.pk.toFixed(1)} km</div><div class="fb"><span>爬升</span><i><em style="width:${Math.min(100,r.f.ur*100/1.5)}%"></em><u></u></i></div><div class="fb"><span>下降</span><i><em style="width:${Math.min(100,r.f.dr*100/1.5)}%"></em><u></u></i></div><b>${r.f.txt}</b></div></button>`).join('')||'<p class="note">A、B 級路線都完成了。</p>'}</div></section>
+  <section class="bsec"><h2 class="nxh" data-nxt>下一關<small>先 A 級再 B 級，同級裡負荷輕的在前</small><span class="nxa">${NXO?'收合':'全部 '+NX.length+' 條'}</span></h2><div class="nx ${NXO?'':'fold'}">${NX.map(r=>`<button type="button" class="nxc" data-rt="${r.i}"><span class="pl">+${r.nw.length}</span><b>${esc(r.n)}</b><span class="tg g${r.g}">${r.g} 級</span><small><span class="st2">${'★'.repeat(r.st)||'☆'}</span>　${esc(r.d)}・${r.km} km・↑${r.up.toLocaleString()} ↓${r.dn.toLocaleString()}・${esc(r.ap)}</small><div class="fit ${r.f.cls}"><div class="fpd">分 ${r.f.days} 天，每天約 ↑${Math.round(r.f.pu).toLocaleString()} ↓${Math.round(r.f.pd).toLocaleString()}・${r.f.pk.toFixed(1)} km</div><div class="fb"><span>爬升</span><i><em style="width:${Math.min(100,r.f.ur*100/1.5)}%"></em><u></u></i></div><div class="fb"><span>下降</span><i><em style="width:${Math.min(100,r.f.dr*100/1.5)}%"></em><u></u></i></div><b>${r.f.txt}</b></div></button>`).join('')||'<p class="note">A、B 級路線都完成了。</p>'}</div></section>
   <section class="bsec"><h2>收集<small>山岳並稱</small></h2><div class="bdg">${SETS.map(k=>{const m=BAI.p.filter(p=>p[4].includes(k)),a=m.filter(p=>D[p[0]]).length;return `<div class="bd ${a===m.length?'full':''}">${ring(a,m.length)}<b>${k}</b><small>${a}/${m.length}</small></div>`}).join('')}</div></section>
   <section class="bsec"><h2>100 座<small>點山名可以標記登頂</small></h2><div class="wall">${G.map(([g,ps])=>`<div class="wg"><h3>${esc(g)}<small>${ps.filter(p=>D[p[0]]).length}/${ps.length}</small></h3><div class="wt">${ps.map(p=>`<button type="button" class="${D[p[0]]?'on':''}" data-pk="${p[0]}">${esc(p[1])}</button>`).join('')}</div></div>`).join('')}</div></section>`;
 }
@@ -1401,7 +1405,8 @@ function psheet(r){const p=BAI.p.find(x=>x[0]===r),D=bload(),v=D[r];
   <div class="pdone ${v?'on':''}">${v?`<span class="ok">已登頂</span><input type="date" id="pdt" value="${typeof v==='string'?v:''}" aria-label="登頂日期"><button type="button" data-pu="${r}">取消</button>`:`<button type="button" data-pd="${r}">標記登頂</button><span class="note">日期預設今天，之後可改</span>`}</div>
   <div class="prt">${p[5].map(i=>{const x=BAI.r[i];return `<div><span>${esc(x[0])} <small>${'★'.repeat(x[1])||'☆'}</small></span><small>${esc(x[3])}・${esc(x[2])}</small></div>`}).join('')}</div>`;
   $('#psheet').classList.remove('hide');$('#psheet').dataset.r=r}
-$('#bai').addEventListener('click',e=>{const k=e.target.closest('[data-pk]');if(k){psheet(+k.dataset.pk);return}
+$('#bai').addEventListener('click',e=>{if(e.target.closest('[data-nxt]')){let o=false;try{o=localStorage.getItem('trail-nxo')==='1';localStorage.setItem('trail-nxo',o?'0':'1')}catch(_){}const y=scrollY;bai();scrollTo(0,y);return}
+  const k=e.target.closest('[data-pk]');if(k){psheet(+k.dataset.pk);return}
   const rt=e.target.closest('[data-rt]');if(rt){const x=BAI.r[+rt.dataset.rt];const pk=BAI.p.filter(p=>p[5].includes(+rt.dataset.rt));
     $('#pbox').innerHTML=`<div class="ph"><div><h3>${esc(x[0])}</h3><div class="pm">${'★'.repeat(x[1])||'☆'}・${esc(x[3])}・${x[4]} km・↑${x[5].toLocaleString()}・${esc(x[6])}</div></div><button type="button" data-pc aria-label="關閉">✕</button></div><div class="wt">${pk.map(p=>`<button type="button" class="${bisDone(p[0])?'on':''}" data-pk="${p[0]}">${esc(p[1])}</button>`).join('')}</div>`;$('#psheet').classList.remove('hide')}});
 $('#psheet').addEventListener('click',e=>{const P=$('#psheet');
