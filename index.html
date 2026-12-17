@@ -52,6 +52,7 @@ html.offmode #home .yr{color:#5d7a12!important}
 html.offmode .offx h2{color:#5d7a12}
 html.offmode .offx .ob .op{background:#1b1d1c}
 
+
 /* ── 新增行程浮出 ── */
 .newbox{display:none!important}
 html.nopen .newbox{display:block!important;position:fixed;left:0;right:0;bottom:0;z-index:30;margin:0!important;border:0!important;background:var(--bg);border-radius:26px 26px 0 0;padding:22px 20px calc(env(safe-area-inset-bottom) + 26px)!important;box-shadow:0 -10px 40px rgba(0,0,0,.18);max-width:640px;margin-inline:auto!important}
@@ -139,6 +140,9 @@ body:has(#bai:not(.hide)) #back{order:-1;margin-left:0!important;margin-right:6p
 .vch button{height:38px!important;min-height:0!important;padding:0 16px!important;border-radius:999px!important;border:1px solid var(--line)!important;background:var(--bg)!important;color:var(--ink)!important;font:500 15px var(--f)!important}
 .vch button.on{background:#FF7A1A!important;border-color:#FF7A1A!important;color:#fff!important}
 .onlyme{font:600 10px var(--f);font-style:normal;margin-left:6px;padding:2px 6px;border-radius:999px;background:#1b1d1c;color:#C8F21A;vertical-align:1px}
+
+#btoast{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 14px);transform:translate(-50%,-20px);z-index:60;background:#1b1d1c;color:#fff;border-radius:20px;padding:12px 18px;display:flex;flex-direction:column;gap:2px;opacity:0;pointer-events:none;transition:.3s;max-width:90vw;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+#btoast.on{opacity:1;transform:translate(-50%,0)}#btoast b{color:#C8F21A;font-size:15px}#btoast span{font-size:13px;color:#d9dbd4}
 </style>
 </head>
 <body>
@@ -1364,7 +1368,7 @@ $('#live').addEventListener('click',e=>{const t=trips[cur];if(!t)return;const P=
   if(e.target.closest('[data-arr]')){const nk=liveK(t,P,pday),w=D.rows[nk];if(w){t.act[w.i+'@'+pday]=nowM();save(t);calc();setTimeout(()=>document.querySelector('#days .st.cur')?.scrollIntoView({behavior:'smooth',block:'center'}),60)}return}
   if(e.target.closest('[data-next]')){if(pday<P.length-1){pday++;calc();goCur(true)}else{lopen=false;setTab('rev',true);pr()}return}
   if(e.target.id==='pu'){const nk=liveK(t,P,pday);if(nk>0){delete t.act[D.rows[nk-1].i+'@'+pday];save(t);calc()}return}
-  if(e.target.id==='pend'){t.live=false;lopen=false;save(t);calc();setTab('rev',true);return}
+  if(e.target.id==='pend'){t.live=false;lopen=false;save(t);calc();setTab('rev',true);btoast(autoMark(t));return}
   if(($('#live').dataset.drag!=='1')&&(e.target.closest('.lbar')||e.target.closest('.lgrip'))){lopen=!lopen;pr()}
 });
 $('#days').addEventListener('click',e=>{const t=trips[cur];if(!t?.live)return;
@@ -1485,6 +1489,16 @@ $('#psheet').addEventListener('click',e=>{const P=$('#psheet');
   const d=e.target.closest('[data-pd]');if(d){bload()[d.dataset.pd]=today();bsave();psheet(+d.dataset.pd);bai();return}
   const u=e.target.closest('[data-pu]');if(u){delete bload()[u.dataset.pu];bsave();psheet(+u.dataset.pu);bai();return}});
 $('#psheet').addEventListener('change',e=>{if(e.target.id!=='pdt')return;const r=$('#psheet').dataset.r;if(e.target.value){bload()[r]=e.target.value;bsave();bai()}});
+/* ── 爬完自動點亮百岳 ── */
+const BAL={'雪山主峰':'雪山','合歡山主峰':'合歡主峰','玉山主峰':'玉山','南湖大山東峰':'南湖大山東峰','合歡山':'合歡主峰'};
+function bpeak(n){n=String(n).replace(/^[\d.]+K\s*/i,'').replace(/\s+/g,'').replace(/[（(].*$/,'');const k=BAL[n]||n;return BAI.p.find(p=>p[1]===k)}
+function autoMark(t){if(!t||!t.act)return [];const r=route(t),P=plan(t),D=bload(),got=[];
+  P.forEach((Dy,d)=>Dy.rows.forEach(w=>{if(t.act[w.i+'@'+d]==null)return;const pk=bpeak(r.stops[w.i].n);if(!pk||D[pk[0]]||got.includes(pk[1]))return;
+    D[pk[0]]=t.date?addDayISO(t.date,d):today();got.push(pk[1])}));
+  if(got.length){bsave();try{gcard()}catch(e){}}return got}
+const addDayISO=(s,k)=>{const[y,m,d]=s.split('-').map(Number);const x=new Date(y,m-1,d+k);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')};
+function btoast(L){if(!L.length)return;let el=document.getElementById('btoast');if(!el){el=document.createElement('div');el.id='btoast';document.body.appendChild(el)}
+  el.innerHTML=`<b>點亮 ${L.length} 座百岳</b><span>${L.map(esc).join('、')}</span>`;el.classList.add('on');clearTimeout(btoast.t);btoast.t=setTimeout(()=>el.classList.remove('on'),4200)}
 /* ── 新增行程浮出 ── */
 $('#addfab').onclick=()=>{document.documentElement.classList.add('nopen');$('#nd').value=$('#nd').value||today()};
 const nclose=()=>document.documentElement.classList.remove('nopen');$('#nclose').onclick=nclose;$('#nbg').onclick=nclose;
@@ -1519,7 +1533,7 @@ async function oimport(txt){
   let m=txt.match(/山行紀錄[:：]\s*([A-Za-z0-9_\-]+)/);
   if(m){const r=await ounpack(m[1]),t=trips[r.id];if(!t)return '這支手機沒有這趟行程，請先貼上行程。';
     t.act=t.act||{};let n=0;for(const [k,v] of Object.entries(r.act||{})){const o=t.act[k];if(o==null||v<o){t.act[k]=v;n++}}
-    if(n){save(t);if(cur===t.id)calc()}return n?`合併了 ${n} 筆抵達時間，同一點以較早的為準。`:'紀錄都一樣，不用更新。'}
+    if(n){save(t);if(cur===t.id)calc()}if(!OFF&&!t.live)btoast(autoMark(t));return n?`合併了 ${n} 筆抵達時間，同一點以較早的為準。`:'紀錄都一樣，不用更新。'}
   m=txt.match(/山行[:：]\s*([A-Za-z0-9_\-]+)/);if(!m)return null;
   const p=await ounpack(m[1]);if(!p.full||!p.t?.id)return null;const t=p.t,o=trips[t.id];
   if(o?.act){t.act=t.act||{};for(const [k,v] of Object.entries(o.act))if(t.act[k]==null||v<t.act[k])t.act[k]=v}
