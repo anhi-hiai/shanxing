@@ -51,6 +51,65 @@ html.offmode #home .yr{color:#5d7a12!important}
 .offbadge i{width:7px;height:7px;border-radius:50%;background:#1b1d1c}
 html.offmode .offx h2{color:#5d7a12}
 html.offmode .offx .ob .op{background:#1b1d1c}
+
+/* ── 新增行程浮出 ── */
+.newbox{display:none!important}
+html.nopen .newbox{display:block!important;position:fixed;left:0;right:0;bottom:0;z-index:30;margin:0!important;border:0!important;background:var(--bg);border-radius:26px 26px 0 0;padding:22px 20px calc(env(safe-area-inset-bottom) + 26px)!important;box-shadow:0 -10px 40px rgba(0,0,0,.18);max-width:640px;margin-inline:auto!important}
+.newbox .nhd{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.newbox .nhd button{width:36px;height:36px;border-radius:50%;border:0;background:var(--card);color:var(--ink);font-size:15px;padding:0;min-height:0}
+.newbox .row{flex-direction:column;align-items:stretch}.newbox .row label,.newbox select,.newbox input[type=date]{width:100%}
+.newbox .pri{height:50px;border-radius:999px!important;background:#FF7A1A!important;border-color:#FF7A1A!important}
+.nbg{display:none}html.nopen .nbg{display:block;position:fixed;inset:0;z-index:29;background:rgba(0,0,0,.3)}
+.addfab{position:fixed;right:20px;bottom:calc(env(safe-area-inset-bottom) + 22px);z-index:20;width:60px;height:60px;border-radius:50%!important;border:0!important;background:#FF7A1A!important;color:#fff!important;font:300 34px/1 var(--mono)!important;padding:0!important;box-shadow:0 10px 26px rgba(255,122,26,.4);display:grid;place-items:center}
+html.offmode .addfab,html.offmode .gcard{display:none!important}
+/* ── 百岳遊戲 ── */
+.gcard{display:block;width:100%;text-align:left;border:0!important;border-radius:24px!important;padding:20px 20px 18px!important;margin:0 0 26px;background:#1b1d1c!important;color:#fff!important;cursor:pointer;height:auto!important}
+.gcard .gt{display:flex;align-items:baseline;justify-content:space-between}
+.gcard .gk{font:500 13px var(--f);color:#C8F21A;letter-spacing:.06em}
+.gcard .gn{font:200 46px/1 var(--mono);font-variant-numeric:tabular-nums}.gcard .gn small{font-size:18px;color:#9a9d97;margin-left:4px}
+.gcard .gsub{font:13px var(--f);color:#9a9d97;margin-top:2px}
+.gdots{display:grid;grid-template-columns:repeat(20,1fr);gap:4px;margin:16px 0 14px}
+.gdots i{aspect-ratio:1;border-radius:50%;background:#34372f}.gdots i.on{background:#C8F21A}
+.gcard .gnx{display:flex;align-items:center;gap:10px;border-top:1px solid #34372f;padding-top:12px;font:14px var(--f);color:#d9dbd4}
+.gcard .gnx b{color:#fff;font-weight:600}.gcard .gnx em{font-style:normal;color:#C8F21A;font:500 14px var(--mono)}.gcard .gnx span{margin-left:auto;color:#9a9d97}
+#bai{padding-block:20px 80px}
+.bh{border-radius:26px;background:#1b1d1c;color:#fff;padding:24px 22px}
+.bh .gk{font:500 13px var(--f);color:#C8F21A;letter-spacing:.06em}
+.bh .bnum{display:flex;align-items:baseline;gap:6px;margin:6px 0 2px;font:200 72px/1 var(--mono);font-variant-numeric:tabular-nums}
+.bh .bnum small{font-size:24px;color:#9a9d97}
+.bh .lv{font-size:15px;color:#d9dbd4}.bh .lv b{color:#C8F21A;font-weight:600}
+.bh .gdots{margin:18px 0 4px}
+.bh .meta{display:flex;gap:22px;margin-top:14px}.bh .meta div{font:300 22px var(--mono)}.bh .meta small{display:block;font:12px var(--f);color:#9a9d97}
+.bsec{margin-top:30px}.bsec>h2{font-size:20px;margin:0 0 12px;display:flex;align-items:baseline;gap:8px}.bsec>h2 small{font:13px var(--f);color:var(--mute);font-weight:400}
+.nx{display:grid;gap:10px}
+.nxc{display:grid;grid-template-columns:auto 1fr auto;gap:4px 14px;align-items:center;padding:16px;border-radius:20px;background:var(--card);border:0;text-align:left;width:100%;height:auto;color:var(--ink)}
+.nxc .pl{grid-column:1;grid-row:1/3;width:54px;height:54px;border-radius:50%;background:#C8F21A;display:grid;place-items:center;font:500 20px var(--mono);color:#1b1d1c}
+.nxc b{grid-column:2;grid-row:1;font-size:17px;font-weight:600}.nxc>small{grid-column:2;grid-row:2;font-size:13px;color:var(--mute)}
+.nxc .st2{font-size:12px;color:#FF7A1A;letter-spacing:1px}
+.nxc .tg{grid-column:3;grid-row:1/3;white-space:nowrap;font-size:12px;padding:4px 10px;border-radius:999px;background:var(--bg)}
+.nxc .tg.ch{color:#E35F00}
+.bdg{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px}
+.bd{display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 6px;border-radius:18px;background:var(--card)}
+.bd svg{width:58px;height:58px}.bd b{font-size:14px;font-weight:600}.bd small{font:12px var(--mono);color:var(--mute)}
+.bd.full{background:#1b1d1c;color:#fff}.bd.full small{color:#C8F21A}
+.wall{display:grid;gap:18px}
+.wg h3{font-size:14px;margin:0 0 8px;display:flex;gap:8px;align-items:baseline;color:var(--ink)}.wg h3 small{font:12px var(--mono);color:var(--mute)}
+.wt{display:flex;flex-wrap:wrap;gap:6px}
+.wt button{height:34px!important;min-height:0!important;padding:0 12px!important;border-radius:999px!important;border:1px solid var(--line)!important;background:var(--bg)!important;color:var(--mute)!important;font:14px var(--f)!important}
+.wt button.on{background:#C8F21A!important;border-color:#C8F21A!important;color:#1b1d1c!important;font-weight:600!important}
+.psheet{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.35);display:flex;align-items:flex-end}
+.psheet.hide{display:none}
+.pbox{width:100%;max-width:640px;margin:0 auto;background:var(--bg);border-radius:26px 26px 0 0;padding:22px 20px calc(env(safe-area-inset-bottom) + 24px);max-height:86vh;overflow:auto}
+.pbox h3{font-size:26px;margin:0}.pbox .ph{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.pbox .ph button{width:36px;height:36px;border-radius:50%;border:0;background:var(--card);padding:0;min-height:0}
+.pbox .pm{color:var(--mute);font-size:14px;margin:4px 0 14px}.pbox .pm b{font:500 15px var(--mono);color:var(--ink)}
+.pbox .sets{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}.pbox .sets span{font-size:12px;padding:4px 10px;border-radius:999px;background:var(--card)}
+.pdone{display:flex;align-items:center;gap:10px;padding:14px 16px;border-radius:18px;background:var(--card);margin-bottom:18px}
+.pdone button{height:44px;padding:0 20px;border-radius:999px!important;border:0!important;background:#FF7A1A!important;color:#fff!important;font-weight:600}
+.pdone.on button{background:var(--bg)!important;color:var(--mute)!important;font-weight:400}
+.pdone input{height:44px;border-radius:12px;border:1px solid var(--line);padding:0 10px;font:15px var(--mono);background:var(--bg);color:var(--ink)}
+.pdone .ok{color:#5d7a12;font-weight:600}
+.prt{display:grid;gap:8px}.prt div{display:flex;justify-content:space-between;gap:10px;padding:12px 14px;border-radius:14px;background:var(--card);font-size:15px}.prt small{color:var(--mute)}
 </style>
 </head>
 <body>
@@ -77,10 +136,13 @@ header a{color:#fff}
 .note{font-size:13px;color:var(--mute)}
 </style>
 <main id="home" class="wrap">
+  <button type="button" class="gcard" id="gcard" aria-label="百岳進度"></button>
   <h2 style="font-size:24px;margin-bottom:14px">行程</h2>
   <div id="list" class="grid"><p class="note">載入中…</p></div>
+  <button type="button" class="addfab" id="addfab" aria-label="新增行程">+</button>
+  <div class="nbg" id="nbg"></div>
   <section class="newbox">
-    <h2 style="font-size:22px;margin-bottom:12px">新增行程</h2>
+    <div class="nhd"><h2 style="font-size:22px;margin:0">新增行程</h2><button type="button" id="nclose" aria-label="關閉">✕</button></div>
     <form id="newf" class="row">
       <label>路線<select id="nr"></select></label>
       <label>出發日期<input id="nd" type="date" required></label>
@@ -119,6 +181,8 @@ header a{color:#fff}
 .late{color:var(--warn);font-weight:700}
 .car .pill{border-style:dashed}
 </style>
+<main id="bai" class="wrap hide"></main>
+<div class="psheet hide" id="psheet"><div class="pbox" id="pbox"></div></div>
 <main id="trip" class="wrap hide">
   <section class="hero" id="hero">
     <div class="hbar"><button type="button" class="gbtn" id="hback" aria-label="回到所有行程"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="gbtn" id="hedit" aria-label="編輯行程"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1-4.5L15.5 5a2.1 2.1 0 013 3L8 18.5 4 20z"/><path d="M13.5 7l3 3"/></svg></button></div>
@@ -915,8 +979,9 @@ $('#nr').innerHTML=R.map(r=>`<option value="${r.id}">${esc(r.name)}</option>`).j
 $('#nd').value=today();
 const rn=()=>{const r=R.find(x=>x.id===$('#nr').value);$('#rnote').textContent=r.src};rn();$('#nr').onchange=rn;
 function home(){
+  try{gcard()}catch(e){}
   const L=Object.values(trips).sort((a,b)=>(b.date||'').localeCompare(a.date||''));
-  if(!L.length){$('#list').innerHTML=`<p class="note">${loaded?'還沒有行程，從下面新增一個。':'載入中…'}</p>`;return}
+  if(!L.length){$('#list').innerHTML=`<p class="note">${loaded?'還沒有行程，按右下角 ＋ 新增。':'載入中…'}</p>`;return}
   let yr=null,out='';
   for(const t of L){const P=plan(t),r=route(t),walk=P.reduce((a,d)=>a+d.walk,0),up=P.reduce((a,d)=>a+d.up,0);
     const y=(t.date||'').slice(0,4)||'未定';if(y!==yr){yr=y;out+=`<h3 class="yr">${esc(y)}</h3>`}
@@ -1232,9 +1297,9 @@ function sunset(ds,lat=23.6,lon=121){const d=new Date(ds+'T12:00:00'),N=Math.rou
 function route_(){
   const h=location.hash.slice(1);const m=h.match(/^trip-([a-z0-9]+)$/);
   if(editing)cancelEdit();
-  cur=m&&trips[m[1]]?m[1]:null;
-  $('#home').classList.toggle('hide',!!cur);$('#trip').classList.toggle('hide',!cur);$('#tripx').classList.toggle('hide',!cur);$('#back').classList.toggle('hide',!cur);
-  ledit=null;lopen=false;if(cur){const t0=trips[cur];pday=t0.live?pickDay(t0,plan(t0)):0;open();if(t0.live){setTab('plan');goCur(false)}}else{$('#htitle').textContent='山行規劃';home()}
+  cur=m&&trips[m[1]]?m[1]:null;const isB=h==='bai'&&!cur;$('#bai').classList.toggle('hide',!isB);$('#psheet').classList.add('hide');
+  $('#home').classList.toggle('hide',!!cur||isB);$('#trip').classList.toggle('hide',!cur);$('#tripx').classList.toggle('hide',!cur);$('#back').classList.toggle('hide',!cur&&!isB);
+  ledit=null;lopen=false;if(cur){const t0=trips[cur];pday=t0.live?pickDay(t0,plan(t0)):0;open();if(t0.live){setTab('plan');goCur(false)}}else if(isB){$('#htitle').textContent='百岳';bai()}else{$('#htitle').textContent='山行規劃';home()}
   window.scrollTo(0,0);
 }
 addEventListener('hashchange',route_);
@@ -1250,6 +1315,7 @@ const timer=setTimeout(()=>{loaded=true;if(!cur)home();$('#list').insertAdjacent
   if(!db){clearTimeout(timer);loaded=true;route_();return}
   try{const U=await window.claude.use('user');uid=U?await U.id():null}catch(e){uid=null}
   $('#npvrow')?.classList.toggle('hide',!uid);
+  bsync();
   const refresh=()=>{const a=document.activeElement;if(!cur||!location.hash)route_();else if(!$('#trip').contains(a)&&a?.id!=='rvt'&&!ledit)open()};
   db.collection('trips').onSnapshot(s=>{
     if(!s.metadata.fromCache){clearTimeout(timer);loaded=true}
@@ -1269,6 +1335,57 @@ const timer=setTimeout(()=>{loaded=true;if(!cur)home();$('#list').insertAdjacent
   }
   addEventListener('online',flush);
 })();
+
+/* ── 百岳遊戲 ── */
+const BAI={"p":[[1,"玉山",3952,"玉山群峰",["五嶽","三高"],[0,7,22,41]],[2,"雪山",3885,"雪東線",["五嶽","三高"],[12,14,17,27,35,36,39,42,44,47]],[3,"玉山東峰",3873,"玉山群峰",["十峻"],[0,22]],[4,"玉山南峰",3857,"玉山群峰",["十峻"],[0]],[5,"玉山北峰",3855,"玉山群峰",["八秀"],[0,22,41]],[6,"秀姑巒山",3826,"南二段",["五嶽"],[18]],[7,"馬博拉斯山",3775,"馬博拉斯橫斷",["十峻"],[18]],[8,"南湖大山",3741,"北一段",["五嶽","十崇"],[3,40]],[9,"東小南山",3708,"玉山群峰",[],[0]],[10,"雪山北峰",3703,"聖稜線",[],[17,35,39,42]],[11,"中央尖山",3698,"北一段",["三尖"],[3]],[12,"關山",3667,"南一段",["十峻"],[32]],[13,"大水窟山",3643,"南二段",[],[2]],[14,"南湖大山東峰",3639,"北一段",[],[3,40]],[15,"東郡大山",3617,"東郡山彙",["十崇"],[31]],[16,"奇萊北峰",3606,"奇萊連峰",["一奇","十峻"],[13,19,33,43]],[17,"向陽山",3601,"南二段",["八秀"],[2,5,37]],[18,"大劍山",3593,"大劍山稜脈",["十峻"],[10,27,36,44]],[19,"雲峰",3562,"南二段",[],[2]],[20,"馬利加南山",3561,"馬博拉斯橫斷",[],[18]],[21,"奇萊主山",3560,"奇萊連峰",[],[13,19,33]],[22,"南湖北山",3534,"北一段",[],[3,40]],[23,"大雪山",3530,"大雪山稜脈",["十崇"],[14,36]],[24,"品田山",3528,"武陵四秀",["十峻","武陵四秀"],[1,35,39,42]],[25,"玉山西峰",3519,"玉山群峰",[],[0,22,41]],[26,"頭鷹山",3509,"大雪山稜脈",[],[14,36]],[27,"南湖大山南峰",3505,"北一段",[],[3]],[28,"三叉山",3495,"南二段",["十崇"],[2,5,37]],[29,"大霸尖山",3490,"大霸群峰",["三尖"],[35,48]],[30,"東巒大山",3481,"東郡山彙",["八秀"],[31]],[31,"無明山",3449,"北二段",["十峻"],[45]],[32,"巴巴山",3448,"北一段",[],[3]],[33,"馬西山",3443,"馬博拉斯橫斷",["十崇"],[18]],[34,"合歡北峰",3422,"合歡群峰",["十崇"],[28,29]],[35,"合歡東峰",3419,"合歡群峰",[],[28,29]],[36,"小霸尖山",3419,"大霸群峰",[],[35,48]],[37,"合歡主峰",3417,"合歡群峰",[],[28,29,38]],[38,"南玉山",3381,"玉山群峰",[],[0]],[39,"畢祿山",3370,"北二段",["中橫四辣"],[11,16]],[40,"卓社大山",3368,"干卓萬群峰",[],[21]],[41,"南雙頭山",3359,"南二段",[],[2]],[42,"奇萊南峰",3357,"奇萊連峰",["十崇"],[9,13,19]],[43,"能高山南峰",3349,"能高安東軍",["十峻"],[19,46]],[44,"白姑大山",3341,"白姑山群",["中橫四辣"],[26]],[45,"新康山",3340,"新康山列",["十峻"],[37]],[46,"八通關山",3335,"南二段",[],[2]],[47,"丹大山",3329,"丹大山列",["九嶂"],[31]],[48,"桃山",3324,"武陵四秀",["八秀","武陵四秀"],[1,35,39,42]],[49,"佳陽山",3314,"大劍山稜脈",[],[10,27,36,44]],[50,"火石山",3309,"大雪山稜脈",[],[14,36]],[51,"池有山",3300,"武陵四秀",["武陵四秀"],[1,35,39,42]],[52,"伊澤山",3296,"大霸群峰",[],[35,48]],[53,"卑南主山",3294,"南一段",["十崇"],[32]],[54,"志佳陽大山",3291,"志佳陽稜脈",["八秀"],[6,44,47]],[55,"太魯閣大山",3282,"太魯閣山列",["十崇"],[43]],[56,"干卓萬山",3282,"干卓萬群峰",[],[21]],[57,"轆轆山",3279,"南二段",[],[2]],[58,"內嶺爾山",3278,"丹大山列",["十崇"],[31]],[59,"郡大山",3278,"郡大山列",["八秀"],[25]],[60,"喀西帕南山",3277,"馬博拉斯橫斷",[],[18]],[61,"鈴鳴山",3271,"北二段",["八秀"],[45]],[62,"能高山",3261,"能高安東軍",["三高"],[19,46]],[63,"火山",3257,"干卓萬群峰",[],[21]],[64,"劍山",3257,"大劍山稜脈",["九嶂"],[10,27,36,44]],[65,"義西請馬至山",3252,"丹大山列",[],[31]],[66,"小關山",3248,"南一段",[],[32]],[67,"屏風山",3248,"奇萊連峰",["中橫四辣","九嶂"],[15]],[68,"無雙山",3243,"東郡山彙",["九嶂"],[31]],[69,"牧山",3239,"干卓萬群峰",[],[21]],[70,"石門山",3236,"合歡群峰",[],[24,28]],[71,"玉山前峰",3233,"玉山群峰",[],[0,22]],[72,"塔關山",3219,"南橫三星",["南橫三星"],[30]],[73,"馬比杉山",3211,"北一段",[],[3]],[74,"達芬尖山",3206,"南二段",["三尖"],[2]],[75,"雪山東峰",3199,"雪東線",[],[12,14,17,27,35,36,39,42,47]],[76,"南華山",3182,"奇萊連峰",[],[9,13,19]],[77,"關山嶺山",3174,"南橫三星",["南橫三星"],[30]],[78,"海諾南山",3173,"南一段",[],[32]],[79,"中雪山",3172,"大雪山稜脈",[],[14,36]],[80,"閂山",3168,"北二段",["八秀"],[45]],[81,"甘薯峰",3157,"北二段",[],[45]],[82,"合歡西峰",3144,"合歡群峰",[],[8,28]],[83,"審馬陣山",3139,"北一段",[],[3,40]],[84,"喀拉業山",3133,"武陵四秀",["武陵四秀"],[1,35,39,42]],[85,"庫哈諾辛山",3114,"南橫三星",["南橫三星"],[30]],[86,"加利山",3112,"大霸群峰",[],[35,48]],[87,"白石山",3107,"能高安東軍",[],[19,46]],[88,"磐石山",3105,"太魯閣山列",[],[43]],[89,"帕托魯山",3102,"太魯閣山列",[],[43]],[90,"北大武山",3089,"大武地壘",["五嶽"],[34]],[91,"西巒大山",3085,"郡大山列",[],[4]],[92,"立霧主山",3071,"太魯閣山列",[],[43]],[93,"塔芬山",3069,"南二段",[],[2]],[94,"光頭山",3067,"能高安東軍",[],[19,46]],[95,"安東軍山",3067,"能高安東軍",[],[19,46]],[96,"羊頭山",3033,"北二段",["中橫四辣"],[11,20]],[97,"駒盆山",3027,"馬博拉斯橫斷",[],[18]],[98,"布拉克桑山",3021,"新康山列",["九嶂"],[37]],[99,"六順山",3009,"丹大山列",[],[23]],[100,"鹿山",2981,"玉山群峰",[],[0]]],"r":[["玉山群峰（前五＋後四）",4,"還太早","5-6 天",59.2,5300,"玉山抽籤"],["武陵四秀",3,"小挑戰","3 天",29.2,2700,"雪霸序位"],["南二段",4,"還太早","6-7 天",89.0,6500,"玉山抽籤"],["北一段",5,"還太早","6-7 天",65.0,6434,"太魯閣序位"],["西巒大山",2,"舒適","1 天",14.8,1623,"不需山屋"],["嘉明湖",2,"已完成","2-3 天",23.0,2300,"林保署抽籤"],["志佳陽大山",2,"舒適","1 天",16.6,2000,"不需山屋"],["玉山主峰",1,"已完成","2 天",21.8,1570,"玉山抽籤"],["合歡西峰",2,"舒適","1 天",13.4,1330,"不需山屋"],["奇萊南華",1,"已完成","2 天",37.2,2100,"林保署抽籤"],["大小劍",4,"還太早","3-4 天",48.8,4135,"雪霸序位"],["畢羊縱走",3,"舒適","2-3 天",18.0,1600,"太魯閣序位"],["雪山主東峰",2,"舒適","2-3 天",21.8,2100,"雪霸序位"],["奇萊連峰",3,"還太早","3 天",41.8,2030,"太魯閣序位"],["雪山西稜",4,"還太早","5-6 天",71.0,6825,"雪霸序位"],["屏風山",3,"舒適","2-3 天",20.0,2200,"太魯閣序位"],["畢祿山",2,"小挑戰","1 天",20.8,1700,"不需山屋"],["雪山主北下翠池",3,"小挑戰","3-4 天",30.9,2700,"雪霸序位"],["馬博拉斯橫斷",6,"還太早","8-9 天",96.0,7000,"玉山抽籤"],["過去版北三段",6,"還太早","7-8 天",69.0,5670,"太魯閣序位"],["羊頭山",2,"舒適","1 天",8.2,1124,"不需山屋"],["干卓萬橫斷",6,"還太早","5-6 天",50.0,3800,"自行紮營"],["玉山前五峰",3,"還太早","2-3 天",35.8,3120,"玉山抽籤"],["六順七彩",4,"還太早","5 天",106.2,4477,"自行紮營"],["石門山",0,"已完成","1 天",1.6,130,"不需山屋"],["郡大山",1,"舒適","1 天",7.4,630,"不需山屋"],["白姑大山",3,"舒適","2-3 天",20.0,2200,"自行紮營"],["雪劍",5,"還太早","5 天",52.9,4200,"雪霸序位"],["合歡群峰",2,"舒適","2 天",20.7,2050,"不需山屋"],["合歡主北東峰",1,"舒適","1-2 天",9.7,1060,"不需山屋"],["南橫三星",1,"舒適","2 天",14.4,1865,"玉山抽籤"],["現代版南三段",6,"還太早","10-11 天",90.0,10000,"自行紮營"],["南一段",5,"還太早","5 天",58.0,4800,"玉山抽籤"],["奇萊主北",3,"舒適","2-3 天",21.6,2015,"太魯閣序位"],["北大武山",2,"舒適","2 天",24.0,2200,"林保署抽籤"],["聖稜線（Y聖）",5,"還太早","6-7 天",69.9,6000,"雪霸序位"],["雪山西稜下大小劍",6,"還太早","7-8 天",97.1,8000,"雪霸序位"],["新康橫斷",4,"還太早","5-6 天",77.6,4000,"玉山抽籤"],["合歡主峰",0,"舒適","1 天",3.6,290,"不需山屋"],["聖稜線（I聖）",4,"還太早","5-6 天",59.2,5300,"雪霸序位"],["南湖群峰",4,"還太早","4-5 天",44.8,3430,"太魯閣序位"],["玉山主北西峰",2,"已完成","2 天",30.6,2300,"玉山抽籤"],["聖稜線（O聖）",4,"還太早","5-6 天",41.3,3200,"雪霸序位"],["奇萊東稜",6,"還太早","6-7 天",60.0,4000,"太魯閣序位"],["志雪劍",5,"還太早","5 天",55.0,5410,"雪霸序位"],["北二段",5,"還太早","5 天",49.0,3500,"太魯閣序位"],["現代版北三段",5,"還太早","6-7 天",56.1,3550,"林保署抽籤"],["雪主志佳陽",3,"小挑戰","3 天",23.4,2270,"雪霸序位"],["大霸群峰",3,"還太早","3 天",62.0,3500,"雪霸序位"]],"base":{"1":"2026-08-02","5":"2026-08-02","17":"2026-10-10","25":"2026-08-01","28":"2026-10-10","34":"2025-08-30","35":"2025-08-31","42":"2022-10-29","70":"2025-08-31","76":"2022-10-29"}};
+const ME='u_jfdFNcXPVHInuegWTHabUg',BK='trail-bai';let bdone=null;
+function bload(){if(bdone)return bdone;try{const v=localStorage.getItem(BK);if(v)bdone=JSON.parse(v)}catch(e){}
+  if(!bdone)bdone=(!db||uid===ME)?{...BAI.base}:{};return bdone}
+async function bsync(){if(!db||!uid)return;try{const d=await db.doc(`data/users/${uid}/game/bai`).get();const v=d?.data?.()||d?.data;
+  if(v&&v.done){bdone={...v.done}}else if(!bdone){bdone=uid===ME?{...BAI.base}:{}}
+  try{localStorage.setItem(BK,JSON.stringify(bdone))}catch(e){}if(!cur)home();if(location.hash==='#bai')bai()}catch(e){}}
+function bsave(){try{localStorage.setItem(BK,JSON.stringify(bdone))}catch(e){}if(db&&uid)db.doc(`data/users/${uid}/game/bai`).set({done:bdone}).catch(()=>{})}
+const bisDone=r=>!!bload()[r];
+function bnext(){const D=bload();return BAI.r.map((x,i)=>{const pk=BAI.p.filter(p=>p[5].includes(i));const nw=pk.filter(p=>!D[p[0]]);return {i,n:x[0],st:x[1],ok:x[2],d:x[3],km:x[4],up:x[5],ap:x[6],nw,all:pk}})
+  .filter(r=>r.nw.length&&(r.ok==='舒適'||r.ok==='小挑戰')).sort((a,b)=>(a.ok==='舒適'?0:1)-(b.ok==='舒適'?0:1)||b.nw.length-a.nw.length||a.st-b.st||a.up-b.up)}
+const bcount=()=>BAI.p.filter(p=>bisDone(p[0])).length;
+const bdots=()=>BAI.p.slice().sort((a,b)=>(bisDone(b[0])-bisDone(a[0]))||a[0]-b[0]).map(p=>`<i class="${bisDone(p[0])?'on':''}"></i>`).join('');
+const blv=n=>n>=100?'完百':`再 <b>${10-n%10}</b> 座到 ${Math.floor(n/10)*10+10}`;
+function gcard(){const n=bcount(),nx=bnext()[0];
+  $('#gcard').innerHTML=`<div class="gt"><span class="gk">百岳</span><span class="gn">${n}<small>/100</small></span></div><div class="gdots">${bdots()}</div>${nx?`<div class="gnx">下一關 <b>${esc(nx.n)}</b><em>+${nx.nw.length}</em><span>${esc(nx.d)} ›</span></div>`:''}`}
+$('#gcard').onclick=()=>location.hash='bai';
+const SETS=['五嶽','三高','十峻','十崇','八秀','三尖','九嶂','中橫四辣','武陵四秀','南橫三星','一奇'];
+function ring(a,b){const r=24,c=2*Math.PI*r,f=b?a/b:0;return `<svg viewBox="0 0 58 58"><circle cx="29" cy="29" r="${r}" fill="none" stroke="currentColor" stroke-opacity=".12" stroke-width="5"/><circle cx="29" cy="29" r="${r}" fill="none" stroke="${a===b?'#C8F21A':'#FF7A1A'}" stroke-width="5" stroke-linecap="round" stroke-dasharray="${c*f} ${c}" transform="rotate(-90 29 29)"/></svg>`}
+function bai(){const D=bload(),n=bcount(),dates=Object.values(D).filter(x=>typeof x==='string').sort();
+  const hi=BAI.p.filter(p=>D[p[0]]).sort((a,b)=>b[2]-a[2])[0];
+  const NX=bnext().slice(0,4);
+  const groups={};BAI.p.forEach(p=>{(groups[p[3]]=groups[p[3]]||[]).push(p)});
+  const G=Object.entries(groups).sort((a,b)=>b[1].filter(p=>D[p[0]]).length-a[1].filter(p=>D[p[0]]).length||a[1][0][0]-b[1][0][0]);
+  $('#bai').innerHTML=`<section class="bh"><span class="gk">百岳</span><div class="bnum">${n}<small>/100</small></div><div class="lv">${blv(n)}</div><div class="gdots">${bdots()}</div>
+    <div class="meta"><div><small>最高</small>${hi?esc(hi[1]):'—'}</div><div><small>最近一座</small>${dates.length?esc(dates.at(-1).slice(0,7).replace('-','.')):'—'}</div></div></section>
+  <section class="bsec"><h2>下一關<small>舒適優先，再看能多拿幾座</small></h2><div class="nx">${NX.map(r=>`<button type="button" class="nxc" data-rt="${r.i}"><span class="pl">+${r.nw.length}</span><b>${esc(r.n)}</b><span class="tg ${r.ok==='小挑戰'?'ch':''}">${esc(r.ok)}</span><small><span class="st2">${'★'.repeat(r.st)||'☆'}</span>　${esc(r.d)}・↑${r.up.toLocaleString()}・${esc(r.ap)}</small></button>`).join('')||'<p class="note">目前沒有標成舒適或小挑戰的路線。</p>'}</div></section>
+  <section class="bsec"><h2>收集<small>山岳並稱</small></h2><div class="bdg">${SETS.map(k=>{const m=BAI.p.filter(p=>p[4].includes(k)),a=m.filter(p=>D[p[0]]).length;return `<div class="bd ${a===m.length?'full':''}">${ring(a,m.length)}<b>${k}</b><small>${a}/${m.length}</small></div>`}).join('')}</div></section>
+  <section class="bsec"><h2>100 座<small>點山名可以標記登頂</small></h2><div class="wall">${G.map(([g,ps])=>`<div class="wg"><h3>${esc(g)}<small>${ps.filter(p=>D[p[0]]).length}/${ps.length}</small></h3><div class="wt">${ps.map(p=>`<button type="button" class="${D[p[0]]?'on':''}" data-pk="${p[0]}">${esc(p[1])}</button>`).join('')}</div></div>`).join('')}</div></section>`;
+}
+function psheet(r){const p=BAI.p.find(x=>x[0]===r),D=bload(),v=D[r];
+  $('#pbox').innerHTML=`<div class="ph"><div><h3>${esc(p[1])}</h3><div class="pm"><b>${p[2].toLocaleString()}</b> m・第 ${p[0]} 名・${esc(p[3])}</div></div><button type="button" data-pc aria-label="關閉">✕</button></div>
+  ${p[4].length?`<div class="sets">${p[4].map(x=>`<span>${esc(x)}</span>`).join('')}</div>`:''}
+  <div class="pdone ${v?'on':''}">${v?`<span class="ok">已登頂</span><input type="date" id="pdt" value="${typeof v==='string'?v:''}" aria-label="登頂日期"><button type="button" data-pu="${r}">取消</button>`:`<button type="button" data-pd="${r}">標記登頂</button><span class="note">日期預設今天，之後可改</span>`}</div>
+  <div class="prt">${p[5].map(i=>{const x=BAI.r[i];return `<div><span>${esc(x[0])} <small>${'★'.repeat(x[1])||'☆'}</small></span><small>${esc(x[3])}・${esc(x[2])}</small></div>`}).join('')}</div>`;
+  $('#psheet').classList.remove('hide');$('#psheet').dataset.r=r}
+$('#bai').addEventListener('click',e=>{const k=e.target.closest('[data-pk]');if(k){psheet(+k.dataset.pk);return}
+  const rt=e.target.closest('[data-rt]');if(rt){const x=BAI.r[+rt.dataset.rt];const pk=BAI.p.filter(p=>p[5].includes(+rt.dataset.rt));
+    $('#pbox').innerHTML=`<div class="ph"><div><h3>${esc(x[0])}</h3><div class="pm">${'★'.repeat(x[1])||'☆'}・${esc(x[3])}・${x[4]} km・↑${x[5].toLocaleString()}・${esc(x[6])}</div></div><button type="button" data-pc aria-label="關閉">✕</button></div><div class="wt">${pk.map(p=>`<button type="button" class="${bisDone(p[0])?'on':''}" data-pk="${p[0]}">${esc(p[1])}</button>`).join('')}</div>`;$('#psheet').classList.remove('hide')}});
+$('#psheet').addEventListener('click',e=>{const P=$('#psheet');
+  if(e.target===P||e.target.closest('[data-pc]')){P.classList.add('hide');return}
+  const k=e.target.closest('[data-pk]');if(k){psheet(+k.dataset.pk);return}
+  const d=e.target.closest('[data-pd]');if(d){bload()[d.dataset.pd]=today();bsave();psheet(+d.dataset.pd);bai();return}
+  const u=e.target.closest('[data-pu]');if(u){delete bload()[u.dataset.pu];bsave();psheet(+u.dataset.pu);bai();return}});
+$('#psheet').addEventListener('change',e=>{if(e.target.id!=='pdt')return;const r=$('#psheet').dataset.r;if(e.target.value){bload()[r]=e.target.value;bsave();bai()}});
+/* ── 新增行程浮出 ── */
+$('#addfab').onclick=()=>{document.documentElement.classList.add('nopen');$('#nd').value=$('#nd').value||today()};
+const nclose=()=>document.documentElement.classList.remove('nopen');$('#nclose').onclick=nclose;$('#nbg').onclick=nclose;
+addEventListener('hashchange',nclose);
 
 /* ── 離線版 ── */
 const OFFURL='https://anhi-hiai.github.io/shanxing/';
